@@ -1,0 +1,6 @@
+{
+  "name": "Chatuw",
+  "description": "Multi-condition job matching engine with exact text, price range, image similarity, target screen region, scheduled time matching, visual condition builder, custom swipe/action preview, live testing, emergency stop, and detailed execution logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
