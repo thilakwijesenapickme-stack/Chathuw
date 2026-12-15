@@ -13,12 +13,13 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Fix res folder and remove debug signingConfig
+      - name: Fix res folder, clean temp.txt, and remove debug signingConfig
         run: |
           if [ -d "app/src/main/main/res" ]; then
             cp -r app/src/main/main/res app/src/main/
             rm -rf app/src/main/main
           fi
+          find app/src/main/res -name "temp.txt" -delete
           sed -i 's/signingConfig = signingConfigs.getByName("debugConfig")//g' app/build.gradle.kts
 
       - name: Set up JDK 17
