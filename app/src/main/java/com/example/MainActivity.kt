@@ -298,7 +298,18 @@ fun ChatuwAppRoot(
                         val contentMod = Modifier
                             .fillMaxSize()
                             .widthIn(max = 760.dp)
-QuickSystemAndSpreadBar()
+androidx.compose.material3.Card(modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val prefs = androidx.compose.runtime.remember { ctx.getSharedPreferences("chatuw_ride_prefs", android.content.Context.MODE_PRIVATE) }
+                Column(modifier = Modifier.padding(10.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Button(onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${ctx.packageName}"))) }, modifier = Modifier.weight(1f)) { Text("Top") }
+                        Button(onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:${ctx.packageName}"))) }, modifier = Modifier.weight(1f)) { Text("Sleep") }
+                        Button(onClick = { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)) }, modifier = Modifier.weight(1f)) { Text("Access") }
+                    }
+                    Text("Spread: ${prefs.getInt("spread_px", 12)} px | Delay: ${prefs.getInt("delay_ms", 45)} ms")
+                }
+}
                         when (uiState.selectedTab) {
                             ChatuwTab.BUILDER -> ConditionBuilderScreen(
                                 uiState = uiState,
