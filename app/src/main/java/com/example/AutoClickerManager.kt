@@ -15,9 +15,9 @@ data class AutoClickSlot(
     val enabled: Boolean = false,
     val normX: Float = 0.5f,
     val normY: Float = 0.5f,
-    val durationMs: Long = 120L,
+    val durationMs: Long = 10L,
     val spreadPx: Int = 12,
-    val delayMs: Long = 45L
+    val delayMs: Long = 10L
 )
 
 class AutoClickerStore(context: Context) {
@@ -37,9 +37,9 @@ class AutoClickerStore(context: Context) {
                     enabled = obj.optBoolean("enabled", false),
                     normX = obj.optDouble("normX", 0.5).toFloat().coerceIn(0f, 1f),
                     normY = obj.optDouble("normY", 0.5).toFloat().coerceIn(0f, 1f),
-                    durationMs = obj.optLong("durationMs", 120L).coerceAtLeast(10L),
+                    durationMs = obj.optLong("durationMs", 10L).coerceAtLeast(10L),
                     spreadPx = obj.optInt("spreadPx", 12).coerceAtLeast(0),
-                    delayMs = obj.optLong("delayMs", 45L).coerceAtLeast(0L)
+                    delayMs = obj.optLong("delayMs", 10L).coerceAtLeast(10L)
                 )
             }
             (1..5).map { id ->
@@ -63,9 +63,9 @@ class AutoClickerStore(context: Context) {
                     put("enabled", slot.enabled)
                     put("normX", slot.normX.toDouble())
                     put("normY", slot.normY.toDouble())
-                    put("durationMs", slot.durationMs)
-                    put("spreadPx", slot.spreadPx)
-                    put("delayMs", slot.delayMs)
+                    put("durationMs", slot.durationMs.coerceAtLeast(10L))
+                    put("spreadPx", slot.spreadPx.coerceAtLeast(0))
+                    put("delayMs", slot.delayMs.coerceAtLeast(10L))
                 }
             )
         }
@@ -73,7 +73,13 @@ class AutoClickerStore(context: Context) {
     }
 
     fun updateSlot(updated: AutoClickSlot): List<AutoClickSlot> {
-        val current = loadSlots().map { if (it.slotId == updated.slotId) updated.copy(slotId = it.slotId) else it }
+        val sanitized = updated.copy(
+            slotId = updated.slotId.coerceIn(1, 5),
+            durationMs = updated.durationMs.coerceAtLeast(10L),
+            spreadPx = updated.spreadPx.coerceAtLeast(0),
+            delayMs = updated.delayMs.coerceAtLeast(10L)
+        )
+        val current = loadSlots().map { if (it.slotId == sanitized.slotId) sanitized else it }
         saveSlots(current)
         return current
     }
