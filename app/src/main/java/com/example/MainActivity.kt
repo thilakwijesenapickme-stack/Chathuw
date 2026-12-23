@@ -310,11 +310,14 @@ androidx.compose.material3.Card(modifier = Modifier.fillMaxWidth().padding(8.dp)
                     Text("Spread: ${prefs.getInt("spread_px", 12)} px | Delay: ${prefs.getInt("delay_ms", 45)} ms")
                 }
 }
-androidx.compose.foundation.layout.Spacer(modifier = androidx.compose.ui.Modifier.height(8.dp))
-val slotCtx = androidx.compose.ui.platform.LocalContext.current
-AutoClickerFiveSlotsCard(
-    store = androidx.compose.runtime.remember(slotCtx) { AutoClickerStore(slotCtx) }
-)
+androidx.compose.foundation.layout.Box(
+    modifier = androidx.compose.ui.Modifier.padding(top = 8.dp)
+) {
+    val slotCtx = androidx.compose.ui.platform.LocalContext.current
+    AutoClickerFiveSlotsCard(
+        store = androidx.compose.runtime.remember(slotCtx) { AutoClickerStore(slotCtx) }
+    )
+}
                         when (uiState.selectedTab) {
                             ChatuwTab.BUILDER -> ConditionBuilderScreen(
                                 uiState = uiState,
