@@ -310,59 +310,61 @@ androidx.compose.material3.Card(modifier = Modifier.fillMaxWidth().padding(8.dp)
                     Text("Spread: ${prefs.getInt("spread_px", 12)} px | Delay: ${prefs.getInt("delay_ms", 45)} ms")
                 }
 }
-androidx.compose.foundation.layout.Box(
-    modifier = androidx.compose.ui.Modifier.padding(top = 8.dp)
-) {
-    val slotCtx = androidx.compose.ui.platform.LocalContext.current
-    AutoClickerFiveSlotsCard(
-        store = androidx.compose.runtime.remember(slotCtx) { AutoClickerStore(slotCtx) }
-    )
-}
-                        when (uiState.selectedTab) {
-                            ChatuwTab.BUILDER -> ConditionBuilderScreen(
-                                uiState = uiState,
-                                onSelectRule = viewModel::selectRule,
-                                onCreateRule = viewModel::createNewRule,
-                                onDuplicateRule = viewModel::duplicateActiveRule,
-                                onDeleteRule = viewModel::deleteActiveRule,
-                                onUpdateRuleMeta = viewModel::updateRuleMeta,
-                                onAddCondition = viewModel::addCondition,
-                                onUpdateCondition = viewModel::updateCondition,
-                                onToggleConditionOperator = viewModel::toggleConditionOperator,
-                                onRemoveCondition = viewModel::removeCondition,
-                                onAddActionStep = viewModel::addActionStep,
-                                onUpdateActionStep = viewModel::updateActionStep,
-                                onRemoveActionStep = viewModel::removeActionStep,
-                                onMoveActionStep = viewModel::moveActionStep,
-                                onOpenActionPreview = viewModel::openActionPreview,
-                                onNavigateToLiveTest = { viewModel.selectTab(ChatuwTab.LIVE_TEST) },
-                                modifier = contentMod
-                            )
-                            ChatuwTab.LIVE_TEST -> LiveTestingScreen(
-                                uiState = uiState,
-                                onUpdateInput = viewModel::updateLiveTestInput,
-                                onRunEvaluation = { viewModel.runSingleEvaluation(logResult = true) },
-                                onToggleLiveMonitor = viewModel::toggleLiveMonitor,
-                                onAuthorizePending = viewModel::authorizePendingMatch,
-                                onDeclinePending = viewModel::declinePendingMatch,
-                                onOpenActionPreview = viewModel::openActionPreview,
-                                onResetDuplicateCooldown = viewModel::resetDuplicateAndCooldownCache,
-                                modifier = contentMod
-                            )
-                            ChatuwTab.LOGS -> ExecutionLogsScreen(
-                                logs = uiState.logs,
-                                onClearLogs = viewModel::clearLogs,
-                                onBuildExportText = viewModel::buildExportLogsText,
-                                modifier = contentMod
-                            )
-                            ChatuwTab.SETTINGS -> SettingsScreen(
-                                settings = uiState.settings,
-                                onUpdateSettings = viewModel::updateSettings,
-                                onRestoreDemoRule = viewModel::restoreDefaultDemoRule,
-                                onResetGuardCache = viewModel::resetDuplicateAndCooldownCache,
-                                onClearLogs = viewModel::clearLogs,
-                                modifier = contentMod
-                            )
+when (uiState.selectedTab) {
+            ChatuwTab.BUILDER -> {
+                Column(modifier = contentMod) {
+                    val slotCtx = androidx.compose.ui.platform.LocalContext.current
+                    AutoClickerFiveSlotsCard(
+                        store = androidx.compose.runtime.remember(slotCtx) { AutoClickerStore(slotCtx) }
+                    )
+                    ConditionBuilderScreen(
+                        uiState = uiState,
+                        onSelectRule = viewModel::selectRule,
+                        onCreateRule = viewModel::createNewRule,
+                        onDuplicateRule = viewModel::duplicateActiveRule,
+                        onDeleteRule = viewModel::deleteActiveRule,
+                        onUpdateRuleMeta = viewModel::updateRuleMeta,
+                        onAddCondition = viewModel::addCondition,
+                        onUpdateCondition = viewModel::updateCondition,
+                        onToggleConditionOperator = viewModel::toggleConditionOperator,
+                        onRemoveCondition = viewModel::removeCondition,
+                        onAddActionStep = viewModel::addActionStep,
+                        onUpdateActionStep = viewModel::updateActionStep,
+                        onRemoveActionStep = viewModel::removeActionStep,
+                        onMoveActionStep = viewModel::moveActionStep,
+                        onOpenActionPreview = viewModel::openActionPreview,
+                        onNavigateToLiveTest = { viewModel.selectTab(ChatuwTab.LIVE_TEST) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+            ChatuwTab.LIVE_TEST -> LiveTestingScreen(
+                uiState = uiState,
+                onUpdateInput = viewModel::updateLiveTestInput,
+                onRunEvaluation = { viewModel.runSingleEvaluation(logResult = true) },
+                onToggleLiveMonitor = viewModel::toggleLiveMonitor,
+                onAuthorizePending = viewModel::authorizePendingMatch,
+                onDeclinePending = viewModel::declinePendingMatch,
+                onOpenActionPreview = viewModel::openActionPreview,
+                onResetDuplicateCooldown = viewModel::resetDuplicateAndCooldownCache,
+                modifier = contentMod
+            )
+            ChatuwTab.LOGS -> ExecutionLogsScreen(
+                logs = uiState.logs,
+                onClearLogs = viewModel::clearLogs,
+                onBuildExportText = viewModel::buildExportLogsText,
+                modifier = contentMod
+            )
+            ChatuwTab.SETTINGS -> SettingsScreen(
+                settings = uiState.settings,
+                onUpdateSettings = viewModel::updateSettings,
+                onRestoreDemoRule = viewModel::restoreDefaultDemoRule,
+                onResetGuardCache = viewModel::resetDuplicateAndCooldownCache,
+                onClearLogs = viewModel::clearLogs,
+                modifier = contentMod
+            )
+        }
+                        
                         }
                     }
                 }
